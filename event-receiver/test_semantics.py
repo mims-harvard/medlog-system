@@ -16,7 +16,11 @@ from opentelemetry.sdk._logs.export import InMemoryLogRecordExporter, SimpleLogR
 from opentelemetry.sdk.trace import TracerProvider
 from opentelemetry.sdk.trace.export import SimpleSpanProcessor
 from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanExporter
-from opentelemetry.exporter.otlp.proto.common._internal._log_encoder import encode_logs
+
+try:
+    from opentelemetry.exporter.otlp.proto.common.log_encoder import encode_logs
+except ModuleNotFoundError:
+    from opentelemetry.exporter.otlp.proto.common._log_encoder import encode_logs
 
 import app
 from semantics import build_attributes, CUSTOM_MAPPINGS, STANDARD_MAPPINGS
