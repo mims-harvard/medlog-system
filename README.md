@@ -293,6 +293,25 @@ event-receiver/.venv/bin/python -m unittest \
   discover -s event-receiver -p 'test_*.py'
 ```
 
+### Replay a synthetic outcome swap
+
+Two inferences recommend different rides after a clinic visit. An independent
+answer key records which inference each late outcome belongs to. The test swaps
+the outcome links while keeping every event ID and the per-run event counts.
+
+```bash
+event-receiver/.venv/bin/python -m unittest discover -s event-receiver -p 'test_outcome_attribution.py'
+```
+
+| Replay | HTTP responses | Counts by run and event type | Outcomes in the captured logs | Links that disagree with the answer key |
+| --- | --- | --- | --- | --- |
+| Reference | All `201` | Same in both replays | Shuttle validated; backup contradicted | 0 |
+| Swapped | All `201` | Same in both replays | Shuttle contradicted; backup validated | 2 |
+
+The test passes when it observes both rows. It captures logs in memory at the
+receiver's OpenTelemetry SDK boundary, without a Collector or ClickHouse.
+It tests attribution against synthetic receipts, not clinical causality.
+
 ## Stop the stack
 
 Stop demo:
