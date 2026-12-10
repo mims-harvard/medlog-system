@@ -1,6 +1,6 @@
 # Exporting MedLog records to FHIR R5
 
-This is an export contract and worked example for an adapter. The receiver stores
+This is an export contract and worked example for an offline adapter. The receiver stores
 semantic references; it does not expose a FHIR export endpoint, create resources or send
 requests to a FHIR server. See the [registered attribute crosswalk](semantic-standards.md).
 
@@ -65,6 +65,19 @@ outcome such as `validated` or `contradicted`.
 [AuditEvent R5](https://hl7.org/fhir/R5/auditevent.html),
 [Provenance R5](https://hl7.org/fhir/R5/provenance.html), and
 [Bundle R5](https://hl7.org/fhir/R5/bundle.html) define the target structures.
+
+## Export event JSONL locally
+
+Pass one original event Body per line. Supply any missing caller and recording
+instant from the source system. Use `--prov-references` to map PROV URIs to
+FHIR reference strings; the exporter emits Provenance when an activity has a
+mapped generated target and associated agent. Retain the source JSONL.
+
+```sh
+python3 scripts/export_fhir_r5.py --observer Device/medlog-receiver \
+  --requestor yes --code-system https://example.org/fhir/CodeSystem/medlog-events \
+  < events.jsonl > bundle.json
+```
 
 ## Worked example
 

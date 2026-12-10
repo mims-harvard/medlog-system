@@ -1,0 +1,137 @@
+{
+  "description": "Synthetic ride booking after a clinic visit.",
+  "interaction": [
+    {
+      "type": "inference-start",
+      "payload": {
+        "event_id": "00000000-0000-4000-8000-000000000001",
+        "run_id": "00000000-0000-4000-8000-000000000101",
+        "timestamp": "2026-09-19T10:00:00Z",
+        "medlog_version": "0.1",
+        "system_metadata": {"hostname": "synthetic-clinic"},
+        "model_instance": {"model_id": "synthetic-transport-agent"},
+        "user_identity": {"caller_type": "clinician"},
+        "target_identity": {"target_type": "patient", "target_id": "synthetic-patient"},
+        "inputs": {"prompt": "Check whether the clinic shuttle has a seat for the 11 a.m. ride."},
+        "semantic_context": {"session": {"id": "synthetic-ride-episode"}}
+      }
+    },
+    {
+      "type": "internal-artifact",
+      "payload": {
+        "event_id": "00000000-0000-4000-8000-000000000002",
+        "run_id": "00000000-0000-4000-8000-000000000101",
+        "parent_event_id": "00000000-0000-4000-8000-000000000001",
+        "timestamp": "2026-09-19T10:00:01Z",
+        "medlog_version": "0.1",
+        "system_metadata": {"hostname": "synthetic-clinic"},
+        "artifact": {
+          "artifact_type": "tool_call",
+          "artifact_uri": "https://example.org/synthetic/shuttle-lookup.json",
+          "description": "The clinic shuttle lookup reports an available seat."
+        }
+      }
+    },
+    {
+      "type": "human-output",
+      "payload": {
+        "event_id": "00000000-0000-4000-8000-000000000003",
+        "run_id": "00000000-0000-4000-8000-000000000101",
+        "parent_event_id": "00000000-0000-4000-8000-000000000002",
+        "timestamp": "2026-09-19T10:00:02Z",
+        "medlog_version": "0.1",
+        "system_metadata": {"hostname": "synthetic-clinic"},
+        "output": {
+          "output_type": "text",
+          "output_uri": "https://example.org/synthetic/shuttle-recommendation.txt",
+          "summary": "Use the clinic shuttle for the 11 a.m. ride."
+        }
+      }
+    },
+    {
+      "type": "user-feedback",
+      "payload": {
+        "event_id": "00000000-0000-4000-8000-000000000004",
+        "run_id": "00000000-0000-4000-8000-000000000101",
+        "parent_event_id": "00000000-0000-4000-8000-000000000003",
+        "timestamp": "2026-09-19T10:00:10Z",
+        "medlog_version": "0.1",
+        "system_metadata": {"hostname": "synthetic-clinic"},
+        "feedback": {"feedback_type": "text", "text": "I can confirm the seat with dispatch."}
+      }
+    },
+    {
+      "type": "inference-start",
+      "payload": {
+        "event_id": "00000000-0000-4000-8000-000000000005",
+        "run_id": "00000000-0000-4000-8000-000000000102",
+        "timestamp": "2026-09-19T10:03:00Z",
+        "medlog_version": "0.1",
+        "system_metadata": {"hostname": "synthetic-clinic"},
+        "model_instance": {"model_id": "synthetic-transport-agent"},
+        "user_identity": {"caller_type": "clinician"},
+        "target_identity": {"target_type": "patient", "target_id": "synthetic-patient"},
+        "inputs": {"prompt": "Suggest a backup ride in case the clinic shuttle is unavailable."},
+        "semantic_context": {"session": {"id": "synthetic-ride-episode"}}
+      }
+    },
+    {
+      "type": "human-output",
+      "payload": {
+        "event_id": "00000000-0000-4000-8000-000000000006",
+        "run_id": "00000000-0000-4000-8000-000000000102",
+        "parent_event_id": "00000000-0000-4000-8000-000000000005",
+        "timestamp": "2026-09-19T10:03:01Z",
+        "medlog_version": "0.1",
+        "system_metadata": {"hostname": "synthetic-clinic"},
+        "output": {
+          "output_type": "text",
+          "output_uri": "https://example.org/synthetic/backup-recommendation.txt",
+          "summary": "The community van can serve as a backup for the 11 a.m. ride."
+        }
+      }
+    }
+  ],
+  "outcomes": [
+    {
+      "type": "outcome",
+      "payload": {
+        "event_id": "00000000-0000-4000-8000-000000000007",
+        "run_id": "00000000-0000-4000-8000-000000000101",
+        "parent_event_id": "00000000-0000-4000-8000-000000000001",
+        "timestamp": "2026-09-19T14:00:00Z",
+        "medlog_version": "0.1",
+        "system_metadata": {"hostname": "synthetic-clinic"},
+        "outcome": {"outcome_type": "validated", "occurred_at": "2026-09-19T11:00:00Z"}
+      }
+    },
+    {
+      "type": "outcome",
+      "payload": {
+        "event_id": "00000000-0000-4000-8000-000000000008",
+        "run_id": "00000000-0000-4000-8000-000000000102",
+        "parent_event_id": "00000000-0000-4000-8000-000000000005",
+        "timestamp": "2026-09-19T14:00:00Z",
+        "medlog_version": "0.1",
+        "system_metadata": {"hostname": "synthetic-clinic"},
+        "outcome": {"outcome_type": "contradicted", "occurred_at": "2026-09-19T11:00:00Z"}
+      }
+    }
+  ],
+  "answer_key": {
+    "shuttle": {
+      "outcome_event_id": "00000000-0000-4000-8000-000000000007",
+      "inference_event_id": "00000000-0000-4000-8000-000000000001",
+      "run_id": "00000000-0000-4000-8000-000000000101",
+      "outcome_type": "validated",
+      "receipt": "Clinic dispatch confirmed a shuttle seat for the requested ride."
+    },
+    "backup": {
+      "outcome_event_id": "00000000-0000-4000-8000-000000000008",
+      "inference_event_id": "00000000-0000-4000-8000-000000000005",
+      "run_id": "00000000-0000-4000-8000-000000000102",
+      "outcome_type": "contradicted",
+      "receipt": "Community van dispatch confirmed it was not operating at the requested time."
+    }
+  }
+}
